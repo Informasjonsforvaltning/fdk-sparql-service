@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 ENV TZ=Europe/Oslo
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN apt-get update && \
@@ -11,4 +11,4 @@ RUN addgroup --gid 1001 --system app && \
   chown -R app:app /app
 USER app:app
 COPY --chown=app:app /target/app.jar app.jar
-CMD ["java", "-XX:+UseZGC", "-Xmx10g", "-jar", "app.jar"]
+CMD ["java", "--enable-native-access=ALL-UNNAMED", "-XX:+UseZGC", "-Xmx10g", "-jar", "app.jar"]
